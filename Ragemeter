@@ -1,0 +1,54 @@
+Rage Meter
+Inspiration
+Rage Meter is a camera-based wellness app for gamers that turns stress signals into a simple live score. It uses the Presage SmartSpectra SDK to read face and vital-sign data, then translates that into a clear “rage” state so players can notice escalation early and recover before it affects performance.
+
+What it does
+The app monitors the user through the front camera and combines heart rate, HRV, breathing, and facial expression into a single 0–100 Rage Meter score. As the score rises, the UI shifts from calm to warning to danger, and if the user stays overheated for too long, the app moves into a reset flow with guided breathing until the score drops.
+
+How it works
+The system is split into a clean pipeline: camera input goes into the SmartSpectra SDK, the SDK feeds the app logic, and the logic sends one state object to the UI. The UI never talks to the SDK directly; it only reads state and calls actions like start, stop, and reset, which keeps the app modular and easy to maintain.
+
+Core workflow
+The user opens the app and starts monitoring.
+
+The SDK captures vitals and facial signals from the camera.
+
+The engine converts those signals into a Rage Meter score and a color band.
+
+The monitoring screen updates live with score, status, and supporting metrics.
+
+If stress stays high, the app switches to reset mode and guides the user through breathing.
+
+Once the user stabilizes, the app returns them to monitoring.
+
+Main components
+sdk/: connects to Presage and buffers metric samples.
+
+baseline/: manages the user’s normal starting profile.
+
+features/: extracts signal features from raw sensor data.
+
+engine/: calculates the Rage Meter score and decides the active mode.
+
+smoothing/: stabilizes noisy readings.
+
+reset/: handles lockout, recovery, and breathing guidance.
+
+quality/: checks whether the signal is reliable enough to use.
+
+feedback/: stores user feedback after a session.
+
+ui/: contains the Home, Monitoring, Reset, and Summary screens.
+
+MainActivity.kt: launches the application and connects the app flow.
+
+Build approach
+The app is designed to work in parallel with the logic side. The UI binds to a single state model, so the screens can be built and tested even before final SDK tuning is complete. This keeps development fast, makes the workflow clear, and helps the final product stay consistent across screens.
+
+Why it matters
+Rage Meter solves a real problem for competitive players: it gives immediate feedback when frustration and physiological arousal are building up. Instead of showing raw biometrics, it turns them into a simple emotional signal and an action path, which makes the experience easier to understand and more useful in the moment.
+
+If you want, I can also turn this into a polished GitHub README format with a title, badges, and a short “Features” section.
+
+This question looks difficult
+Try a more powerful model to map each module to user flow and surface hidden dependencies judges look for.
